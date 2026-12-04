@@ -1,0 +1,21 @@
+name: Build Windows VST3
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags: [ "v*" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -S . -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target NoctraVox_VST3
+      - name: Upload VST3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoctraVox-Windows-VST3
+          path: build/NoctraVox_artefacts/Release/VST3/
